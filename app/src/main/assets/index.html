@@ -1,36 +1,31 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;background:#120b1f;font:14px system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head><body><title>Exercise Routine Tracker</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#eef1f3">
+<meta name="theme-color" content="#120b1f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: one-column phone app. Sticky top bar, scrolling content, fixed bottom tab bar. Field-log feel: condensed display type, leather accent. */
+/* Layout: one-column phone app. Sticky top bar, scrolling content, fixed bottom tab bar.
+   Look: neon dusk. Deep violet night, hot pink for strength, sunset orange for cardio, violet for recovery. Committed dark theme. */
 :root {
-  --bg: #eef1f3; --surface: #ffffff; --sunk: #e3e8ec; --ink: #16202a; --muted: #5b6874; --line: #d3dae0;
-  --accent: #9a5530; --accent-ink: #ffffff; --accent-soft: #f3e6dd; --steel: #2f5d7c; --steel-soft: #e1ebf2;
-  --good: #2e7d4f; --good-soft: #dff1e6; --bad: #b3413a; --bad-soft: #f6e1df;
-  --fig: #16202a; --fig-far: #a3adb6; --prop: #8794a0; --propfill: #d6dde3;
-  --f-display: "Saira Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
-  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --r: 12px; --tabh: 64px;
+  --bg: #120b1f; --surface: #1c1230; --sunk: #170e29; --ink: #f7effd; --muted: #a898c2; --line: #34264f;
+  --accent: #ff3d8b; --accent-ink: #1a0712; --accent-soft: #3d1533; --steel: #ffa24c; --steel-soft: #3a2414;
+  --violet: #a978ff; --violet-soft: #2a1c4a;
+  --good: #3ff0a4; --good-soft: #0f3324; --bad: #ff5d5d; --bad-soft: #3d1519;
+  --fig: #f7effd; --fig-far: #6e5b8f; --prop: #8f7cb0; --propfill: #34264f;
+  --glow-a: rgb(255 61 139 / .28); --glow-b: rgb(255 162 76 / .20);
+  --f-display: "Chakra Petch", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 14px; --tabh: 64px;
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #11161b; --surface: #1a2129; --sunk: #141a20; --ink: #e4e9ed; --muted: #95a2ae; --line: #2b343e;
-  --accent: #dc8c5c; --accent-ink: #1a1009; --accent-soft: #3a2619; --steel: #82acc9; --steel-soft: #1d2c38;
-  --good: #63c08a; --good-soft: #17301f; --bad: #ec8a82; --bad-soft: #3a1d1b;
-  --fig: #e4e9ed; --fig-far: #5d6976; --prop: #74818d; --propfill: #2b343e; color-scheme: dark; } }
-:root[data-theme="dark"] {
-  --bg: #11161b; --surface: #1a2129; --sunk: #141a20; --ink: #e4e9ed; --muted: #95a2ae; --line: #2b343e;
-  --accent: #dc8c5c; --accent-ink: #1a1009; --accent-soft: #3a2619; --steel: #82acc9; --steel-soft: #1d2c38;
-  --good: #63c08a; --good-soft: #17301f; --bad: #ec8a82; --bad-soft: #3a1d1b;
-  --fig: #e4e9ed; --fig-far: #5d6976; --prop: #74818d; --propfill: #2b343e; color-scheme: dark; }
 
 * { box-sizing: border-box; }
 html, body { height: 100%; }
-body { background: var(--bg); color: var(--ink); font: 15px/1.45 var(--f-body); -webkit-text-size-adjust: 100%; }
+body { background: radial-gradient(120% 60% at 100% -10%, var(--glow-a), transparent 60%), radial-gradient(90% 50% at -10% 0%, var(--glow-b), transparent 55%), var(--bg); background-attachment: fixed; color: var(--ink); font: 15px/1.45 var(--f-body); -webkit-text-size-adjust: 100%; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -235,6 +230,51 @@ details.more > div { padding-top: 10px; display: flex; flex-direction: column; g
 .toast[hidden] { display: none; }
 .filebtn { position: relative; overflow: hidden; }
 .filebtn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+/* ---- neon look + stats home ---- */
+.brand i { background: linear-gradient(135deg, var(--accent), var(--steel)); box-shadow: 0 0 10px var(--glow-a); }
+.top { background: rgb(18 11 31 / .88); backdrop-filter: blur(8px); }
+.tabs { background: rgb(23 14 41 / .96); backdrop-filter: blur(8px); }
+.tabs button[aria-current="page"] { color: var(--accent); text-shadow: 0 0 12px var(--glow-a); }
+.card, .sess, .tile, .libitem { background: linear-gradient(180deg, rgb(255 255 255 / .025), transparent), var(--surface); }
+.btn.primary { background: linear-gradient(90deg, var(--accent), #ff6a5c); border-color: transparent; box-shadow: 0 4px 18px var(--glow-a); }
+h1 { font-style: italic; text-transform: uppercase; letter-spacing: .02em; }
+.sess.is-today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 22px var(--glow-a); }
+.strip button span { background: linear-gradient(0deg, var(--accent), var(--steel)); }
+.hud { position: relative; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden;
+  background: linear-gradient(160deg, #2a1446 0%, #1c1230 55%, #24102c 100%); border: 1px solid #4a2f6e; }
+.hud::after { content: ""; position: absolute; inset: auto -30% -60% auto; width: 80%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 61 139 / .22), transparent 65%); pointer-events: none; }
+.hud-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; position: relative; z-index: 1; }
+.hud-title { font: italic 700 34px/0.95 var(--f-display); letter-spacing: .02em; text-transform: uppercase;
+  background: linear-gradient(90deg, #fff 0%, #ffd2e4 45%, var(--steel) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hud-sub { font: 600 12px/1.2 var(--f-display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.meters { display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
+.meter { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: baseline; }
+.meter .mname { font: 700 15px/1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; }
+.meter .mlvl { font: 700 13px/1 var(--f-mono); color: var(--mc); }
+.meter .mlvl b { font-size: 20px; }
+.meter .bar { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; height: 12px; }
+.meter .bar i { border-radius: 2px; background: rgb(255 255 255 / .08); }
+.meter .bar i.on { background: var(--mc); box-shadow: 0 0 8px var(--mc); }
+.meter .bar i.part { background: linear-gradient(90deg, var(--mc) var(--p), rgb(255 255 255 / .08) var(--p)); }
+.meter .mnote { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); }
+.m-str { --mc: var(--accent); } .m-car { --mc: var(--steel); } .m-rec { --mc: var(--violet); }
+.next { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; text-align: left; width: 100%;
+  border: 1px solid rgb(255 255 255 / .12); border-radius: 12px; padding: 12px; background: rgb(0 0 0 / .25); }
+.next .lbl { color: var(--steel); }
+.next .ntitle { font: 700 20px/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .03em; }
+.next .nwhen { font-size: 13px; color: var(--muted); }
+.next .ncount { grid-row: 1 / span 3; grid-column: 2; font: 700 22px/1 var(--f-mono); color: var(--ink); text-align: right; }
+.next .ncount small { display: block; font: 600 11px/1.3 var(--f-display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.vitals { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.vital { border-radius: 10px; padding: 8px 10px; background: rgb(255 255 255 / .05); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.vital b { font: 700 18px/1.1 var(--f-mono); }
+.vital span { font: 600 11px/1.2 var(--f-display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.vital em { font-style: normal; font-size: 11.5px; color: var(--muted); }
+.vital em.up { color: var(--good); } .vital em.down { color: var(--good); }
+.timer { background: var(--surface); color: var(--ink); border: 1px solid var(--accent); box-shadow: 0 0 18px var(--glow-a); }
+.timer.running { background: linear-gradient(90deg, var(--accent), #ff6a5c); color: #fff; border-color: transparent; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 
@@ -1604,6 +1644,84 @@ function storeBanner() {
   return `<div class="banner warn"><b>Your logs aren't being saved here.</b><span class="small">Open this app from its link while signed in to Claude, and your logs will save and sync across devices.</span></div>`;
 }
 
+
+// ---- stats home ----
+const SESSION_TIME = { A: [18, 0], Wed: [17, 30], B: [18, 0], Sun: [10, 0] };
+function statLevel(points, per) { const lv = Math.min(10, 1 + Math.floor(points / per)); return { lv, frac: lv === 10 ? 1 : (points % per) / per }; }
+function latestCheckin() {
+  for (let w = totalWeeks(); w >= 1; w--) { const c = docs['c-' + w]; if (c && (c.sleep || c.energy || c.weight || c.rhr)) return { w, c }; }
+  return null;
+}
+function firstVal(k) { for (let w = 1; w <= totalWeeks(); w++) { const v = parseFloat((docs['c-' + w] || {})[k]); if (!isNaN(v)) return v; } return NaN; }
+function nextSession() {
+  const now = new Date();
+  const list = [];
+  for (let w = Math.max(1, currentWeek() - 1); w <= Math.min(totalWeeks(), currentWeek() + 1); w++)
+    for (const s of SESSIONS) {
+      const st = statusOf(w, s); if (st) continue;
+      const d = sessionDay(w, s), [h, m] = SESSION_TIME[s.key];
+      const at = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m);
+      if (at.getTime() > now.getTime() - 3 * 3600e3) list.push({ w, s, at });
+    }
+  list.sort((x, y) => x.at - y.at);
+  return list[0] || null;
+}
+function countdown(at) {
+  const ms = at - new Date();
+  if (ms <= 0) return ['NOW', 'started'];
+  const mins = Math.round(ms / 60000), h = Math.floor(mins / 60), d = Math.floor(h / 24);
+  if (d >= 1) return [d + 'd ' + (h % 24) + 'h', 'to go'];
+  return [h + 'h ' + String(mins % 60).padStart(2, '0') + 'm', 'to go'];
+}
+function meter(cls, name, st, note) {
+  const cells = Array.from({ length: 10 }, (_, i) => i < st.lv - 1 || (st.lv === 10 && i < 10) ? '<i class="on"></i>' : i === st.lv - 1 ? `<i class="part" style="--p:${Math.round(st.frac * 100)}%"></i>` : '<i></i>').join('');
+  return `<div class="meter ${cls}"><span class="mname">${name}</span><span class="mlvl">LV <b>${st.lv}</b></span><div class="bar" role="img" aria-label="${name} level ${st.lv} of 10">${cells}</div><span class="mnote">${esc(note)}</span></div>`;
+}
+function homeHud() {
+  let strDone = 0, runDone = 0, miles = 0;
+  for (let w = 1; w <= totalWeeks(); w++) for (const s of SESSIONS) {
+    const d = docs[docId(w, s)] || {}; if (d.status !== 'done') continue;
+    if (s.kind === 'run') { runDone++; const mi = parseFloat(d.dist); if (mi > 0) miles += mi; } else strDone++;
+  }
+  const str = statLevel(strDone, 5), car = statLevel(runDone + Math.floor(miles / 5), 5);
+  const ci = latestCheckin();
+  let rec, recNote;
+  if (ci && (ci.c.sleep || ci.c.energy)) {
+    const sl = parseFloat(ci.c.sleep) || 0, en = parseFloat(ci.c.energy) || 0;
+    const score = Math.max(0, Math.min(100, Math.round((sl ? Math.min(sl, 9) / 8 * 60 : 30) + (en ? en * 4 : 20))));
+    rec = { lv: Math.max(1, Math.ceil(score / 10)), frac: (score % 10) / 10 || 1 };
+    recNote = `From week ${ci.w} check-in: ${sl ? sl + 'h sleep' : 'no sleep logged'}${en ? ', energy ' + en + '/10' : ''}`;
+  } else { rec = { lv: 1, frac: 0 }; recNote = 'Log sleep and energy in your Sunday check-in to fill this'; }
+  const nx = nextSession();
+  let next = '';
+  if (nx) {
+    const [big, small] = countdown(nx.at), isT = sameDay(new Date(nx.at.getFullYear(), nx.at.getMonth(), nx.at.getDate()), today());
+    const title = (nx.w === 24 && nx.s.key === 'B') ? 'Core & mobility' : nx.s.title;
+    next = `<button class="next" data-go="${nx.w}|${nx.s.key}|${nx.s.kind}"><span class="lbl">Next up</span><span class="ntitle">${title}</span>
+      <span class="nwhen">${isT ? 'Today' : DAYNAME[nx.at.getDay()] + ' ' + fmt(nx.at)} · ${nx.s.time} · week ${nx.w}</span>
+      <span class="ncount" id="hud-count" data-at="${nx.at.getTime()}">${big}<small>${small}</small></span></button>`;
+  }
+  const v = (k, unit, label, dec) => {
+    const c = ci ? parseFloat(ci.c[k]) : NaN, f = firstVal(k);
+    if (isNaN(c)) return `<div class="vital"><span>${label}</span><b>–</b><em>not logged</em></div>`;
+    const dlt = c - f;
+    return `<div class="vital"><span>${label}</span><b>${c.toFixed(dec)}<small style="font-size:12px"> ${unit}</small></b><em>${!isNaN(f) && dlt ? (dlt > 0 ? '+' : '') + dlt.toFixed(dec) + ' since start' : 'starting point'}</em></div>`;
+  };
+  const wd = weekDone(currentWeek());
+  return `<section class="hud" aria-label="Your stats">
+    <div class="hud-head"><div><div class="hud-sub">Week ${currentWeek()} · ${esc(phaseOf(currentWeek()).name)}</div><div class="hud-title">Stats</div></div>
+      <div class="hud-sub" style="text-align:right">This week<br><b style="font:700 22px var(--f-mono);color:var(--ink)">${wd}/4</b></div></div>
+    <div class="meters">
+      ${meter('m-str', 'Strength', str, `${strDone} strength session${strDone === 1 ? '' : 's'} done`)}
+      ${meter('m-car', 'Cardio', car, `${runDone} run${runDone === 1 ? '' : 's'} done · ${miles ? miles.toFixed(1) : 0} miles`)}
+      ${meter('m-rec', 'Recovery', rec, recNote)}
+    </div>
+    ${next}
+    <div class="vitals">${v('weight', 'kg', 'Weight', 1)}${v('rhr', 'bpm', 'Resting HR', 0)}${v('sleep', 'h', 'Sleep', 1)}</div>
+  </section>`;
+}
+setInterval(() => { const el = document.getElementById('hud-count'); if (!el) return; const [b, s] = countdown(new Date(+el.dataset.at)); el.innerHTML = `${b}<small>${s}</small>`; }, 30000);
+
 // ---- This week ----
 function viewWeek() {
   const W = totalWeeks(), w = ui.week, ph = phaseOf(w), mon = monday(w), sun = addDays(mon, 6), t = today();
@@ -1631,6 +1749,7 @@ function viewWeek() {
   if (w === 36 || w === 52) reminders.push('Test week: Sunday is your time trial. Keep the rest of the week easy.');
   const ci = docs['c-' + w];
   return `${storeBanner()}
+  ${homeHud()}
   <section class="weekhead">
     ${before ? `<div class="banner"><b>Your plan starts Monday ${fmt(START).replace(/(\d+) (\w+)/, (m, d, mo) => d + ' ' + ({Jan:'January',Feb:'February',Mar:'March',Apr:'April',May:'May',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'})[mo])}.</b><span class="small">Week 1 is shown below so you can see what's coming.</span></div>` : ''}
     <div class="eyebrow">Phase ${ph.n} · ${ph.name}</div>
@@ -1953,6 +2072,7 @@ const main = $('#main');
 main.addEventListener('click', ev => {
   const t = ev.target.closest('button'); if (!t || t.disabled) return;
   const D = t.dataset, v = ui.view;
+  if (D.go) { const [w, s, k] = D.go.split('|'); ui.week = +w; go({ type: k === 'run' ? 'run' : 'session', w: +w, s }); return; }
   if (D.step) { ui.week = Math.max(1, Math.min(totalWeeks(), ui.week + +D.step)); render(); return; }
   if (D.week) { ui.week = +D.week; render(); return; }
   if (D.open) { go({ type: D.open === 'run' ? 'run' : 'session', w: ui.week, s: D.s }); return; }

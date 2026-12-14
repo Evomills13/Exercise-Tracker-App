@@ -1,7 +1,8 @@
 # Exercise Routine Tracker
 
-Android app for a home calisthenics + running plan: weekly sessions, set and run logging,
-animated form guides, plan length (24/36/52 weeks), targets, and progress check-ins.
+Android app for a home weights + running plan: three full-body barbell/dumbbell/kettlebell sessions,
+two light days and two runs a week, with set and run logging, animated form guides,
+plan length (24/36/52 weeks), targets, and progress check-ins.
 
 ## Getting the app
 Every push to `main` builds a signed APK automatically (Actions tab).

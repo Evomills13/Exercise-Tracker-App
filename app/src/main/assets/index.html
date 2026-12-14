@@ -1278,6 +1278,95 @@ Object.assign(EX, {
   }
 });
 
+// ---- weights plan (v2): barbell, dumbbell and kettlebell moves ----
+Object.assign(EX, {
+  bb_floor_press: { alias: 'floor_press', name: 'Barbell floor press', hold: 'barbell', how: 'Lying on the floor, knees bent, lower the bar until your upper arms touch the floor, then press it back up over your chest.',
+    dos: ['Grip just wider than shoulder width', 'Pause briefly when your elbows touch the floor', 'Press the bar up over your lower chest'],
+    donts: ["Don't bounce your elbows off the floor", "Don't flare elbows straight out to the sides", "Don't go to failure with no spotter"], q: 'barbell floor press form' },
+  bench_press: { alias: 'floor_press', name: 'Barbell bench press', hold: 'barbell', area: 'Chest & arms', how: 'On a flat bench, lower the bar to your lower chest and press it back up. Leave collars off when training alone.',
+    dos: ['Shoulder blades squeezed together and down', 'Feet flat, slight arch in your upper back', 'Touch the lower chest, then press up and slightly back'],
+    donts: ["Don't bounce the bar off your chest", "Don't lift your hips off the bench", "Don't go to failure without safeties or a spotter"], q: 'barbell bench press form beginner' },
+  incline_db_press: { alias: 'floor_press', name: 'Incline dumbbell press', area: 'Chest & shoulders', how: 'Bench at about 30°. Press the dumbbells from your upper chest to straight above it.',
+    dos: ['Keep the bench low, about 30°', 'Lower until the weights are level with your chest', 'Elbows at about 45° from your body'],
+    donts: ["Don't set the bench too steep; that turns it into a shoulder press", "Don't clank the weights together at the top", "Don't arch off the bench"], q: 'incline dumbbell press form' },
+  db_fly: { alias: 'floor_press', name: 'Dumbbell bench fly', area: 'Chest', how: 'On a flat bench, with a soft bend in your elbows, open your arms wide until you feel a chest stretch, then hug them back together.',
+    dos: ['Use a light weight', 'Keep the same slight elbow bend all the way', 'Stop when your hands reach chest level'],
+    donts: ["Don't straighten your arms fully", "Don't drop below chest level", "Don't turn it into a press"], q: 'dumbbell chest fly form' },
+  bb_row: { alias: 'bent_row', name: 'Barbell bent-over row', hold: 'barbell', how: 'Hinge forward with a flat back and pull the bar to your lower ribs.',
+    dos: ['Back flat at about 45° or lower', 'Pull to your belly button or lower ribs', 'Squeeze your shoulder blades at the top'],
+    donts: ["Don't stand up as you pull", "Don't round your lower back", "Don't jerk the bar with your hips"], q: 'barbell bent over row form' },
+  chest_sup_row: { alias: 'bent_row', name: 'Chest-supported dumbbell row', area: 'Upper back', how: 'Lie face down on an incline bench and row both dumbbells up to your sides. The bench takes your lower back out of it.',
+    dos: ['Chest stays on the bench', 'Lead with your elbows', 'Pause 1 second at the top'],
+    donts: ["Don't lift your chest off the bench", "Don't shrug", "Don't swing the weights"], q: 'chest supported dumbbell row incline bench' },
+  rear_delt_fly: { alias: 'bent_row', name: 'Dumbbell rear delt fly', area: 'Shoulders & upper back', how: 'Hinge forward and raise light dumbbells out to your sides, leading with the backs of your hands.',
+    dos: ['Light weights, slight elbow bend', 'Move out wide, not back', 'Squeeze between your shoulder blades'],
+    donts: ["Don't swing up with your back", "Don't shrug", "Don't go heavy"], q: 'dumbbell rear delt fly bent over form' },
+  deadlift: { alias: 'bb_rdl', name: 'Barbell deadlift', area: 'Back, glutes & hamstrings', how: 'Bar over mid-foot, grip just outside your legs, chest up and back flat, then stand up by pushing the floor away. Lower it the same way.',
+    dos: ['Bar over your mid-foot, touching your shins', 'Brace your stomach before every rep', 'Keep the bar dragging up your legs'],
+    donts: ["Don't round your lower back", "Don't jerk the bar off the floor", "Don't lean back at the top"], q: 'barbell deadlift form beginner' },
+  bb_ohp: { alias: 'ohp', name: 'Barbell overhead press', hold: 'barbell', how: 'Standing, press the bar from the top of your chest to straight overhead, moving your head back out of the way.',
+    dos: ['Squeeze glutes and stomach', 'Bar finishes over the middle of your foot', 'Push your head through once the bar passes it'],
+    donts: ["Don't lean back to push", "Don't press the bar out in front", "Don't use your legs to drive it up"], q: 'barbell overhead press form' },
+  bb_glute_bridge: { alias: 'glute_bridge', name: 'Barbell glute bridge', hold: 'barbell', how: 'On the floor with the bar across your hips (use a towel as padding), squeeze your glutes to lift your hips.',
+    dos: ['Pad the bar with a folded towel', 'Hold the top for 1 second', 'Push through your heels'],
+    donts: ["Don't arch your lower back", "Don't let the bar roll", "Don't push through your toes"], q: 'barbell glute bridge form' },
+  hip_thrust: { alias: 'glute_bridge', name: 'Barbell hip thrust', hold: 'barbell', how: 'Upper back on the bench edge, bar padded across your hips. Drive your hips up until your body is flat from knees to shoulders.',
+    dos: ['Bench just below your shoulder blades', 'Chin tucked, eyes forward at the top', 'Shins vertical at the top'],
+    donts: ["Don't over-arch at the top", "Don't let your knees cave in", "Don't rush the lowering"], q: 'barbell hip thrust form bench' },
+  back_squat: { alias: 'goblet_squat', name: 'Barbell back squat', hold: 'barbell', how: 'Bar across your upper back, feet about shoulder width. Sit down between your hips to a box or as deep as is pain-free, then stand up.',
+    dos: ['Squat in a rack with safety arms set just below your bottom position', 'Brace your stomach before each rep', 'Knees out in line with your toes'],
+    donts: ["Don't go deeper than is pain-free for your knees and hips", "Don't let your heels lift", "Don't squat heavy without safeties"], q: 'barbell back squat form beginner' },
+  kb_goblet: { alias: 'goblet_squat', name: 'Kettlebell goblet squat', how: 'Hold the kettlebell by the horns at your chest and squat down between your knees.', q: 'kettlebell goblet squat form' },
+  reverse_lunge: { alias: 'split_squat', name: 'Dumbbell reverse lunge', hold: 'db', how: 'Holding dumbbells at your sides, step one foot back and lower your back knee towards the floor, then push back up.',
+    dos: ['Step back far enough that your front shin stays upright', 'Push through your front heel to come up', 'Hold a wall with one hand if balance is shaky'],
+    donts: ["Don't bang your back knee on the floor", "Don't let your front knee cave in", "Don't lean forward a lot"], q: 'dumbbell reverse lunge form' },
+  db_step_up: { alias: 'step_up', name: 'Dumbbell step-up onto bench', hold: 'db', how: 'Holding dumbbells, step up onto a low bench with your whole foot and stand tall, then step down slowly.',
+    dos: ['Start with a low bench height', 'Drive through the heel of the top foot', 'Lower yourself slowly'],
+    donts: ["Don't push off your back foot", "Don't let your knee cave in", "Don't use a box so high your hip rises above your knee"], q: 'dumbbell step up form' },
+  bb_curl: { alias: 'curl', name: 'Barbell curl', hold: 'barbell', how: 'Hands shoulder width, elbows by your sides, curl the bar up and lower it slowly.',
+    dos: ['Elbows stay by your sides', 'Lower over 2–3 seconds', 'Use an EZ bar if your wrists ache'],
+    donts: ["Don't swing your back", "Don't let elbows drift forward", "Don't drop the bar down"], q: 'barbell curl strict form' },
+  incline_curl: { alias: 'curl', name: 'Incline dumbbell curl', how: 'Sitting back on a bench at about 60°, arms hanging straight down, curl the dumbbells up.', q: 'incline dumbbell curl form' },
+  oh_tri_ext: { name: 'Overhead dumbbell triceps extension', area: 'Arms',
+    how: 'Hold one dumbbell overhead with both hands, lower it behind your head by bending your elbows, then straighten your arms.',
+    dos: ['Elbows point forward, close to your head', 'Lower until you feel a stretch', 'Keep ribs down and glutes tight'],
+    donts: ["Don't let your elbows flare wide", "Don't arch your back", "Don't go so heavy you lose control"], q: 'overhead dumbbell triceps extension form',
+    anim: { hold: 'goblet', frames: [
+      { p: { ua: 176, fa: 178 }, pin: ['A1', 100, G], h: .3, d: 1.2 },
+      { p: { ua: 170, fa: -20 }, pin: ['A1', 100, G], h: .3, d: 1.5 }] } },
+  skull_crusher: { name: 'Lying dumbbell skull crusher', area: 'Arms',
+    how: 'Lying on your back, arms straight up, bend only at the elbows to lower the dumbbells beside your head, then straighten.',
+    dos: ['Upper arms stay still', 'Lower slowly beside your ears', 'Palms facing each other'],
+    donts: ["Don't let your elbows flare out", "Don't move your upper arms", "Don't drop the weights fast"], q: 'dumbbell skull crusher form',
+    anim: { hold: 'db', frames: [
+      { p: { t: -90, th: 135, sh: 20, ua: 178, fa: 178 }, pin: ['A1', 136, G], pin2: ['S', G], h: .3, d: 1.5 },
+      { p: { t: -90, th: 135, sh: 20, ua: 165, fa: -100 }, pin: ['A1', 136, G], pin2: ['S', G], h: .3, d: 1.1 }] } },
+  bench_skull: { alias: 'skull_crusher', name: 'Bench skull crusher', how: 'A skull crusher lying on a flat bench, which lets you lower the weights a little further.', q: 'bench skull crusher dumbbell form' },
+  lying_leg_raise: { alias: 'reverse_crunch', name: 'Lying leg raise', area: 'Core', how: 'Lying on your back, hands under your hips, raise straight or bent legs to vertical and lower slowly.',
+    dos: ['Press your lower back into the floor', 'Lower over 3 seconds', 'Bend your knees if your back lifts'],
+    donts: ["Don't let your back arch off the floor", "Don't swing your legs", "Don't hold your breath"], q: 'lying leg raise form lower back' },
+  kb_swing: { name: 'Kettlebell swing', area: 'Hips & conditioning',
+    how: 'Hike the bell back between your legs, then snap your hips forward so it floats to chest height. Your arms just guide it.',
+    dos: ['Hinge at the hips, not a squat', 'Snap your hips and squeeze your glutes hard', 'Let the bell fall back and hinge again'],
+    donts: ["Don't lift it with your arms", "Don't round your back at the bottom", "Don't lean back at the top"], q: 'kettlebell swing form beginner',
+    anim: { hold: 'goblet', frames: [
+      { p: { t: 112, th: -12, sh: 6, ua: -12, fa: -12 }, pin: ['A1', 100, G], h: .1, d: .5 },
+      { p: { ua: 90, fa: 90 }, pin: ['A1', 100, G], h: .2, d: .6 }] } },
+  tgu: { alias: 'glute_bridge', name: 'Kettlebell Turkish get-up', hold: 'db1', area: 'Core & shoulders',
+    how: 'From lying on your back with the bell pressed up in one hand, get up to standing step by step, keeping the bell locked out overhead, then reverse it.',
+    dos: ['Learn it with no weight or a shoe balanced on your fist first', 'Eyes on the bell the whole way', 'Move slowly, one step at a time'],
+    donts: ["Don't bend the arm holding the bell", "Don't rush between steps", "Don't go heavy until every step is smooth"], q: 'kettlebell turkish get up step by step' },
+  farmer_carry: { name: "Farmer's carry", area: 'Grip, core & conditioning', how: 'Hold a heavy dumbbell or kettlebell in each hand and walk tall for the distance.',
+    dos: ['Stand tall, shoulders back and down', 'Short, quick steps', 'Grip hard'],
+    donts: ["Don't lean to one side", "Don't shrug", "Don't let the weights swing"], q: 'farmers carry form',
+    anim: { hold: 'db', frames: [
+      { p: { ua: 2, fa: 2, th: 14, sh: -6, th2: -12, sh2: -20 }, pin: ['A2', 100, G], d: .45 },
+      { p: { ua: 2, fa: 2, th: -12, sh: -20, th2: 14, sh2: -6 }, pin: ['A1', 100, G], d: .45 }] } },
+  walk: { alias: 'run', name: 'Brisk walk', area: 'Conditioning', how: 'A brisk walk where you are slightly out of breath but could still hold a conversation.',
+    dos: ['Hills make it harder without impact', 'Swing your arms', 'Keep a steady pace'],
+    donts: ["Don't stroll", "Don't turn it into a run", "Don't skip it on a busy day; even 15 minutes counts"], q: 'brisk walking technique fitness' }
+});
+
 // groups for swaps; weights logged only where you hold something
 const GROUPS = {
   squat: ['box_squat', 'goblet_squat', 'paused_goblet', 'wall_sit', 'box_pistol'],
@@ -1294,8 +1383,16 @@ const GROUPS = {
   arms: ['curl', 'hammer_curl', 'chair_dip', 'feet_up_dip', 'diamond_pushup'],
   shoulders: ['lat_raise', 'ohp', 'prone_y', 'pike_pushup', 'wall_hs']
 };
-const LOADED = new Set(['goblet_squat', 'paused_goblet', 'db_rdl', 'bb_rdl', 'bent_row', 'sa_row', 'floor_press', 'ohp', 'curl', 'hammer_curl', 'lat_raise', 'bss_db', 'pullup', 'chinup', 'weighted_pullup', 'weighted_chinup', 'feet_up_dip', 'sl_rdl', 'calf_raise', 'decline_pushup']);
-const DEFREPS = { box_squat: '8–12', goblet_squat: '8–12', paused_goblet: '8–12', wall_sit: '30–45s', box_pistol: '5–8 per leg', step_up: '8–12 per leg', split_squat: '8–12 per leg', bss: '8–12 per leg', bss_db: '8–12 per leg', step_down: '8–12 per leg', sl_rdl: '8–12 per leg', db_rdl: '8–12', bb_rdl: '8–12', glute_bridge: '12–15', sl_bridge: '8–12 per leg', nordic: '3–6', incline_pushup: '8–12', pushup_prog: '8–12', pushup: '8–15', diamond_pushup: '6–12', decline_pushup: '8–15', planche_pushup: '6–10', floor_press: '8–12', chair_dip: '8–15', feet_up_dip: '8–12', pike_pushup: '6–10', pike_chair: '6–10', ohp: '8–12', wall_hs: '20–45s', pullup_neg: '3–5', chin_neg: '3–5', assisted_pullup: '5–8', chin_assisted: '5–8', pullup: '3–8', chinup: '3–8', weighted_pullup: '4–8', weighted_chinup: '4–8', bent_row: '8–12', sa_row: '8–12 per arm', prone_y: '10–15', dead_bug: '6–10 per side', bird_dog: '6–10 per side', plank_knees: '20–40s', plank: '30–60s', plank_taps: '30–45s', tuck_hollow: '20–30s', hollow: '20–40s', reverse_crunch: '10–15', hang_knee: '8–12', hang_leg: '6–12', tuck_lsit: '10–20s', side_plank_knees: '20–30s per side', side_plank: '20–45s per side', clamshell: '12–15 per side', side_leg_raise: '12–15 per side', calf_raise: '12–15 per leg', tibialis_raise: '15–20', curl: '10–15', hammer_curl: '10–15', lat_raise: '12–15' };
+// v2 weights moves join the swap groups
+[['squat', ['back_squat', 'kb_goblet']], ['single-leg', ['reverse_lunge', 'db_step_up']], ['hinge', ['deadlift', 'bb_rdl', 'bb_glute_bridge', 'hip_thrust', 'kb_swing']],
+ ['push', ['bb_floor_press', 'bench_press', 'incline_db_press', 'db_fly', 'pushup']], ['overhead push', ['bb_ohp']],
+ ['horizontal pull', ['bb_row', 'chest_sup_row', 'rear_delt_fly']], ['core', ['lying_leg_raise', 'tgu']],
+ ['arms', ['bb_curl', 'incline_curl', 'oh_tri_ext', 'skull_crusher', 'bench_skull']], ['shoulders', ['rear_delt_fly', 'bb_ohp']],
+ ['conditioning', ['kb_swing', 'farmer_carry', 'walk']]]
+  .forEach(([g, ids]) => { GROUPS[g] = GROUPS[g] || []; ids.forEach(id => { if (!GROUPS[g].includes(id)) GROUPS[g].push(id); }); });
+const LOADED = new Set(['goblet_squat', 'paused_goblet', 'db_rdl', 'bb_rdl', 'bent_row', 'sa_row', 'floor_press', 'ohp', 'curl', 'hammer_curl', 'lat_raise', 'bss_db', 'pullup', 'chinup', 'weighted_pullup', 'weighted_chinup', 'feet_up_dip', 'sl_rdl', 'calf_raise', 'decline_pushup', 'bb_floor_press', 'bench_press', 'incline_db_press', 'db_fly', 'bb_row', 'chest_sup_row', 'rear_delt_fly', 'deadlift', 'bb_ohp', 'bb_glute_bridge', 'hip_thrust', 'back_squat', 'kb_goblet', 'reverse_lunge', 'db_step_up', 'bb_curl', 'incline_curl', 'oh_tri_ext', 'skull_crusher', 'bench_skull', 'kb_swing', 'tgu', 'farmer_carry']);
+const DEFREPS = { box_squat: '8–12', goblet_squat: '8–12', paused_goblet: '8–12', wall_sit: '30–45s', box_pistol: '5–8 per leg', step_up: '8–12 per leg', split_squat: '8–12 per leg', bss: '8–12 per leg', bss_db: '8–12 per leg', step_down: '8–12 per leg', sl_rdl: '8–12 per leg', db_rdl: '8–12', bb_rdl: '8–12', glute_bridge: '12–15', sl_bridge: '8–12 per leg', nordic: '3–6', incline_pushup: '8–12', pushup_prog: '8–12', pushup: '8–15', diamond_pushup: '6–12', decline_pushup: '8–15', planche_pushup: '6–10', floor_press: '8–12', chair_dip: '8–15', feet_up_dip: '8–12', pike_pushup: '6–10', pike_chair: '6–10', ohp: '8–12', wall_hs: '20–45s', pullup_neg: '3–5', chin_neg: '3–5', assisted_pullup: '5–8', chin_assisted: '5–8', pullup: '3–8', chinup: '3–8', weighted_pullup: '4–8', weighted_chinup: '4–8', bent_row: '8–12', sa_row: '8–12 per arm', prone_y: '10–15', dead_bug: '6–10 per side', bird_dog: '6–10 per side', plank_knees: '20–40s', plank: '30–60s', plank_taps: '30–45s', tuck_hollow: '20–30s', hollow: '20–40s', reverse_crunch: '10–15', hang_knee: '8–12', hang_leg: '6–12', tuck_lsit: '10–20s', side_plank_knees: '20–30s per side', side_plank: '20–45s per side', clamshell: '12–15 per side', side_leg_raise: '12–15 per side', calf_raise: '12–15 per leg', tibialis_raise: '15–20', curl: '10–15', hammer_curl: '10–15', lat_raise: '12–15',
+  bb_floor_press: '6–10', bench_press: '6–10', incline_db_press: '8–12', db_fly: '10–15', bb_row: '8–10', chest_sup_row: '10–12', rear_delt_fly: '12–15', deadlift: '5', bb_ohp: '6–8', bb_glute_bridge: '10–12', hip_thrust: '8–12', back_squat: '5–8', kb_goblet: '8–12', reverse_lunge: '8 per leg', db_step_up: '8 per leg', bb_curl: '8–10', incline_curl: '10–12', oh_tri_ext: '10–12', skull_crusher: '10–12', bench_skull: '10–12', lying_leg_raise: '10–15', kb_swing: '15', tgu: '2 per side', farmer_carry: '30–40 m', walk: '20–30 min' };
 
 EX.wall_hs.anim.zoom = true;
 EX.planche_pushup.anim.reach = [114, G]; EX.planche_pushup.anim.frames[1].p.reach = 25; EX.planche_pushup.anim.armik = [114, G, -1];
@@ -1313,44 +1410,56 @@ for (const k in EX) {
 }
 for (const k in EX) { const e = EX[k]; if (e.anim && e.anim.alias_anim) e.anim = EX[e.anim.alias_anim].anim; }
 
-// ===== The plan: phases 1–4 match the plan doc and tracker; 5–6 extend it to 36 or 52 weeks =====
-const DEFAULT_START = '2026-11-16'; // Mon 16 Nov 2026; you can change it on the Plan tab
+// ===== The plan (v2, Dec 2026): weights 3x a week full body + 2 runs + 2 light days =====
+// Phases 1–3 match the "Leon plan: weights + running" doc; 4–5 extend it to 36 or 52 weeks.
+const PLAN_VERSION = 2;
+const DEFAULT_START = '2026-12-14'; // Mon 14 Dec 2026; you can change it on the Plan tab
 const parseDay = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 let START = parseDay(DEFAULT_START);
 const PHASES = [
-  { n: 1, name: 'Foundation', from: 1, to: 4, aim: 'Build the habit and prepare your joints. Finish each session feeling you could do a bit more.' },
-  { n: 2, name: 'Build', from: 5, to: 10, aim: 'Harder variations, first pull-up work, and running up to 30 minutes non-stop.' },
-  { n: 3, name: 'Strength & Base', from: 11, to: 16, aim: 'Single-leg strength, assisted pull-ups, and the long run up to 5 miles.' },
-  { n: 4, name: 'Half-Marathon & Definition', from: 17, to: 24, aim: 'Full pull-ups and dips, arm and shoulder work, and the long run up to 13.1 miles.' },
-  { n: 5, name: 'Strength & Speed', from: 25, to: 36, aim: 'Weighted pull-ups and dips, pistol squats, and faster running with intervals. Ends with a time trial.' },
-  { n: 6, name: 'Skills & Definition', from: 37, to: 52, aim: 'Handstands, L-sits and Nordic curls on top of heavier basics. Ends with a time trial.' }
+  { n: 1, name: 'Foundation', from: 1, to: 8, aim: 'Barbell and dumbbells only. Learn the lifts, floor press instead of bench, goblet squats instead of back squats. Add reps, then weight.' },
+  { n: 2, name: 'Bench & Bells', from: 9, to: 16, aim: 'Adjustable bench and kettlebells arrive: bench press, incline work, hip thrusts, swings and get-ups.' },
+  { n: 3, name: 'Heavier Barbell', from: 17, to: 24, aim: 'Proper barbell, plates and squat stands: back squats, 4 sets on the main lifts, and the half marathon in week 24.' },
+  { n: 4, name: 'Strength & Speed', from: 25, to: 36, aim: 'Lower reps on the big lifts to build strength, and faster running. Ends with a time trial.' },
+  { n: 5, name: 'Definition', from: 37, to: 52, aim: 'Higher reps and more isolation work for shape, on top of the strength you have built. Ends with a time trial.' }
 ];
-const LIGHTER = [8, 16, 20, 30, 42, 48];
-const STRENGTH = {
-  1: { A: [['box_squat', '8–12'], ['incline_pushup', '6–12'], ['glute_bridge', '10–15'], ['bent_row', '8–12'], ['dead_bug', '6–10 per side'], ['side_plank_knees', '15–30s per side']],
-       B: [['wall_sit', '20–40s'], ['db_rdl', '8–12'], ['step_up', '6–10 per leg'], ['floor_press', '8–12'], ['clamshell', '10–15 per side'], ['bird_dog', '6–10 per side'], ['plank_knees', '15–30s']] },
-  2: { A: [['goblet_squat', '8–12'], ['pushup_prog', '6–12'], ['pullup_neg', '3–5'], ['sa_row', '8–12 per arm'], ['sl_bridge', '8–12 per leg'], ['tuck_hollow', '15–30s']],
-       B: [['split_squat', '8–12 per leg'], ['db_rdl', '8–12'], ['pike_pushup', '5–10'], ['chin_neg', '3–5'], ['side_leg_raise', '10–15 per side'], ['plank', '30–45s'], ['reverse_crunch', '8–12']] },
-  3: { A: [['bss', '8–12 per leg'], ['pushup', '8–15'], ['assisted_pullup', '4–8'], ['ohp', '8–12'], ['hang_knee', '6–12'], ['hollow', '20–40s']],
-       B: [['bb_rdl', '8–12'], ['paused_goblet', '8–12'], ['chin_assisted', '4–8'], ['chair_dip', '6–12'], ['sa_row', '8–12 per arm'], ['calf_raise', '10–15 per leg'], ['side_plank', '20–40s per side']] },
-  4: { A: [['pullup', '3–8'], ['decline_pushup', '8–15'], ['bss_db', '8–12 per leg'], ['pike_chair', '6–10'], ['hang_leg', '6–12'], ['lat_raise', '12–15']],
-       B: [['chinup', '3–8'], ['chair_dip', '8–15'], ['bb_rdl', '8–12'], ['step_down', '8–12 per leg'], ['curl', '10–15'], ['calf_raise', '15 per leg'], ['plank_taps', '30–45s']] },
-  5: { A: [['weighted_pullup', '4–8'], ['decline_pushup', '10–15'], ['box_pistol', '5–8 per leg'], ['ohp', '6–10'], ['hang_leg', '8–12'], ['lat_raise', '12–15']],
-       B: [['weighted_chinup', '4–8'], ['feet_up_dip', '8–15'], ['bb_rdl', '6–10'], ['nordic', '3–5'], ['curl', '8–12'], ['tibialis_raise', '15–20'], ['hollow', '30–45s']] },
-  6: { A: [['weighted_pullup', '3–6'], ['planche_pushup', '6–10'], ['box_pistol', '6–10 per leg'], ['wall_hs', '20–45s'], ['hang_leg', '10–15'], ['lat_raise', '15–20']],
-       B: [['weighted_chinup', '3–6'], ['feet_up_dip', '8–12'], ['sl_rdl', '8–12 per leg'], ['nordic', '4–6'], ['hammer_curl', '10–15'], ['calf_raise', '15–20 per leg'], ['tuck_lsit', '10–20s']] }
+const LIGHTER = [6, 12, 18, 30, 42, 48];
+// [exercise, reps, sets (optional: overrides the usual count; 0 = no set boxes)]
+const THU = [['dead_bug', '8 per side'], ['bird_dog', '8 per side'], ['side_plank', '20–30s per side'], ['clamshell', '12–15 per side'], ['glute_bridge', '15'], ['mobility', '15 min', 0]];
+const SAT1 = [['walk', '30–40 min', 0], ['farmer_carry', '30–40 m', 4], ['plank', '30–45s']];
+const SAT2 = [['kb_swing', '10 swings every minute for 10 min', 0], ['farmer_carry', '30–40 m', 4], ['walk', '20–30 min', 0]];
+const P3 = {
+  A: [['back_squat', '5–8'], ['bench_press', '6–8'], ['bb_row', '6–10'], ['lat_raise', '12–15'], ['curl', '10–12'], ['dead_bug', '8 per side'], ['kb_swing', '15', 4]],
+  B: [['bb_rdl', '6–10'], ['ohp', '8–12'], ['chest_sup_row', '10–12'], ['db_step_up', '8 per leg'], ['incline_db_press', '8–12'], ['oh_tri_ext', '10–12'], ['incline_curl', '10–12'], ['plank', '30–45s']],
+  C: [['deadlift', '5'], ['bb_ohp', '5–8'], ['hip_thrust', '8–12'], ['db_fly', '10–15'], ['rear_delt_fly', '12–15'], ['bb_curl', '8–10'], ['bench_skull', '10–12'], ['tgu', '2 per side']],
+  Thu: THU, Sat: SAT2
 };
+const reps = (day, map) => day.map(([id, r, n]) => [id, map[id] || r, n]);
+const STRENGTH = {
+  1: { A: [['goblet_squat', '8–12'], ['bb_floor_press', '6–10'], ['bb_row', '8–10'], ['lat_raise', '12–15'], ['curl', '10–12'], ['dead_bug', '8 per side']],
+       B: [['bb_rdl', '8–10'], ['ohp', '8–12'], ['sa_row', '10–12 per arm'], ['reverse_lunge', '8 per leg'], ['pushup', '1–2 short of failure'], ['oh_tri_ext', '10–12'], ['hammer_curl', '10–12', 2], ['plank', '30–45s']],
+       C: [['deadlift', '5'], ['bb_ohp', '6–8'], ['bb_glute_bridge', '10–12'], ['floor_press', '10–12'], ['rear_delt_fly', '12–15'], ['bb_curl', '8–10'], ['skull_crusher', '10–12'], ['lying_leg_raise', '10–15']],
+       Thu: THU, Sat: SAT1 },
+  2: { A: [['kb_goblet', '8–12'], ['bench_press', '6–10'], ['bb_row', '8–10'], ['lat_raise', '12–15'], ['curl', '10–12'], ['dead_bug', '8 per side'], ['kb_swing', '15', 4]],
+       B: [['bb_rdl', '8–10'], ['ohp', '8–12'], ['chest_sup_row', '10–12'], ['db_step_up', '8 per leg'], ['incline_db_press', '8–12'], ['oh_tri_ext', '10–12'], ['incline_curl', '10–12'], ['plank', '30–45s']],
+       C: [['deadlift', '5'], ['bb_ohp', '6–8'], ['hip_thrust', '8–12'], ['db_fly', '10–15'], ['rear_delt_fly', '12–15'], ['bb_curl', '8–10'], ['bench_skull', '10–12'], ['tgu', '2 per side']],
+       Thu: THU, Sat: SAT2 },
+  3: P3,
+  4: { A: reps(P3.A, { back_squat: '4–6', bench_press: '5–6', bb_row: '6–8' }), B: reps(P3.B, { bb_rdl: '5–8', ohp: '6–10' }),
+       C: reps(P3.C, { deadlift: '3–5', bb_ohp: '4–6', hip_thrust: '6–10' }), Thu: THU, Sat: SAT2 },
+  5: { A: reps(P3.A, { back_squat: '8–10', bench_press: '8–10', bb_row: '10–12', lat_raise: '15–20' }), B: reps(P3.B, { bb_rdl: '10–12', ohp: '10–12' }),
+       C: reps(P3.C, { deadlift: '5–6', bb_ohp: '8–10', hip_thrust: '10–15', rear_delt_fly: '15–20' }), Thu: THU, Sat: SAT2 }
+};
+const LIGHT = new Set(['Thu', 'Sat']);
 const RUNS = {
-  1: ['Brisk walk, 25 min', '8 × (1 min jog / 2 min walk)'], 2: ['6 × (1 min jog / 2 min walk)', '8 × (1.5 min jog / 1.5 min walk)'],
-  3: ['6 × (1.5 min jog / 1.5 min walk)', '6 × (2 min jog / 1.5 min walk)'], 4: ['6 × (2 min jog / 1.5 min walk)', '5 × (3 min jog / 1.5 min walk)'],
-  5: ['5 × (3 min run / 1 min walk)', '4 × (5 min run / 1.5 min walk)'], 6: ['4 × (4 min run / 1 min walk)', '3 × (8 min run / 1.5 min walk)'],
-  7: ['2 × (10 min run / 1 min walk)', '20 min continuous'], 8: ['15 min continuous', '20 min continuous'],
-  9: ['20 min continuous', '25 min continuous'], 10: ['25 min continuous', '30 min continuous'],
-  11: ['30 min easy', '3 miles'], 12: ['30 min easy', '3.5 miles'], 13: ['30 min easy + strides', '4 miles'],
-  14: ['35 min easy + strides', '4.5 miles'], 15: ['35 min easy + strides', '5 miles'], 16: ['25 min easy', '4 miles'],
-  17: ['40 min easy + strides', '5.5 miles'], 18: ['40 min easy + strides', '6.5 miles'], 19: ['40 min easy + strides', '7.5 miles'],
-  20: ['30 min easy', '6 miles'], 21: ['45 min incl. 2 × 8 min steady', '9 miles'], 22: ['45 min incl. 2 × 10 min steady', '11 miles'],
-  23: ['35 min easy', '8 miles'], 24: ['20 min easy', '13.1 miles: half marathon']
+  1: ['20 min: 5 × (3 min run / 1 min walk)', '30 min: 6 × (4 min run / 1 min walk)'], 2: ['24 min: 6 × (3 min run / 1 min walk)', '35 min: 7 × (4 min run / 1 min walk)'],
+  3: ['25 min: 5 × (4 min run / 1 min walk)', '36 min: 6 × (5 min run / 1 min walk)'], 4: ['25 min: 5 × (4 min run / 1 min walk)', '40 min: 5 × (7 min run / 1 min walk)'],
+  5: ['25 min continuous', '40 min easy (about 4 miles)'], 6: ['20 min easy', '30 min easy'],
+  7: ['30 min easy', '45 min easy (about 4.5 miles)'], 8: ['30 min easy', '5 miles'],
+  9: ['30 min easy', '5 miles'], 10: ['30 min easy + strides', '5.5 miles'], 11: ['30 min easy + strides', '6 miles'], 12: ['25 min easy', '4 miles'],
+  13: ['30 min easy + strides', '6.5 miles'], 14: ['35 min easy + strides', '7 miles'], 15: ['35 min easy + strides', '7.5 miles'], 16: ['35 min easy', '8 miles'],
+  17: ['35 min easy + strides', '8.5 miles'], 18: ['30 min easy', '6 miles'], 19: ['40 min easy + strides', '9 miles'], 20: ['40 min easy + strides', '10 miles'],
+  21: ['40 min easy', '11 miles'], 22: ['40 min easy + strides', '12 miles'], 23: ['30 min easy', '8 miles'], 24: ['20 min easy', '13.1 miles: half marathon']
 };
 // Weeks 25–52, by running focus
 const RUN_FOCUS = {
@@ -1378,35 +1487,39 @@ const RUN_NOTES = {
 };
 
 // ---- settings (saved with your logs) ----
-const SDEF = () => ({ start: DEFAULT_START, cal: null, weeks: 24, focus: 'half', targets: [], swaps: {}, removed: {}, added: {} });
+const SDEF = () => ({ start: DEFAULT_START, cal: null, weeks: 24, focus: 'half', targets: [], swaps: {}, removed: {}, added: {}, plan: PLAN_VERSION });
 let SETTINGS = SDEF();
 const totalWeeks = () => SETTINGS.weeks || 24;
 const phasesInPlan = () => PHASES.filter(p => p.from <= totalWeeks());
 const phaseOf = w => PHASES.find(p => w >= p.from && w <= p.to) || PHASES[0];
 
-function setsFor(w, idx) {
+function setsFor(w, idx, s) {
   const p = phaseOf(w).n;
-  if (LIGHTER.includes(w) || w === 24) return 2;
-  if (p === 1) return w <= 2 ? 2 : 3;
-  if (p >= 4) return idx < 2 ? 4 : 3;
+  if (LIGHT.has(s) || LIGHTER.includes(w) || w === 24) return 2;
+  if (p >= 3) return idx < 2 ? 4 : 3;
   return 3;
 }
-// Items in a strength session after your swaps, removals and additions.
-// key: base slots use their index ("0", "1", ...) so older logs still line up; added ones use "a<id>".
+// Race week (24): Fri is core & mobility only, Sat is an easy walk.
+const RACEWEEK = { C: [['mobility', '15 min', 0]], Sat: [['walk', '20 min, easy pace', 0]] };
+const sessTitle = (w, s) => w === 24 && s.key === 'C' ? 'Core & mobility' : w === 24 && s.key === 'Sat' ? 'Easy walk' : s.title;
+// Items in a session after your swaps, removals and additions.
+// key: base slots use their index ("0", "1", ...) so logs line up; added ones use "a<id>".
 function sessionItems(w, s) {
-  if (w === 24 && s === 'B') return [{ key: '0', id: 'mobility', reps: '15 min', sets: 0, slot: null }];
+  if (w === 24 && RACEWEEK[s]) return RACEWEEK[s].map(([id, r, n], i) => ({ key: String(i), id, reps: r, sets: n, slot: null }));
   const p = phaseOf(w).n, out = [];
-  STRENGTH[p][s].forEach(([id, reps], i) => {
+  STRENGTH[p][s].forEach(([id, reps, fixed], i) => {
     const slot = `P${p}-${s}-${i}`;
     if (SETTINGS.removed[slot]) return;
     const sw = SETTINGS.swaps[slot];
-    out.push({ key: String(i), id: sw || id, reps: sw ? (DEFREPS[sw] || reps) : reps, sets: setsFor(w, i), slot, base: id });
+    const sets = fixed === 0 ? 0 : (LIGHTER.includes(w) && fixed ? Math.min(2, fixed) : (fixed ?? setsFor(w, i, s)));
+    out.push({ key: String(i), id: sw || id, reps: sw ? (DEFREPS[sw] || reps) : reps, sets: sw && fixed === 0 ? setsFor(w, i, s) : sets, slot, base: id });
   });
-  (SETTINGS.added[`P${p}-${s}`] || []).forEach(a => out.push({ key: 'a' + a.uid, id: a.id, reps: a.reps, sets: setsFor(w, 99), added: a }));
+  (SETTINGS.added[`P${p}-${s}`] || []).forEach(a => out.push({ key: 'a' + a.uid, id: a.id, reps: a.reps, sets: setsFor(w, 99, s), added: a }));
   return out;
 }
+const setLine = it => it.sets ? it.sets + ' × ' + it.reps : it.reps;
 function runFor(w, key) {
-  const i = key === 'Wed' ? 0 : 1;
+  const i = key === 'Tue' ? 0 : 1;
   if (w <= 24) return RUNS[w][i];
   const f = RUN_FOCUS[SETTINGS.focus] || RUN_FOCUS.half;
   if (i === 1) { const v = f.sun[w]; return typeof v === 'number' ? v + ' miles' : v; }
@@ -1418,50 +1531,55 @@ function runFor(w, key) {
 const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const monday = w => addDays(START, (w - 1) * 7);
 const SESSIONS = [
-  { key: 'A', day: 'Mon', off: 0, time: '6:00pm', kind: 'strength', title: 'Strength A' },
-  { key: 'Wed', day: 'Wed', off: 2, time: '5:30pm', kind: 'run', title: 'Easy run' },
-  { key: 'B', day: 'Fri', off: 4, time: '6:00pm', kind: 'strength', title: 'Strength B' },
-  { key: 'Sun', day: 'Sun', off: 6, time: '10:00am', kind: 'run', title: 'Long run' }
+  { key: 'A', day: 'Mon', off: 0, time: '6:00pm', hm: [18, 0], mins: 75, kind: 'strength', title: 'Weights A · squat + push' },
+  { key: 'Tue', day: 'Tue', off: 1, time: '5:30pm', hm: [17, 30], kind: 'run', title: 'Easy run' },
+  { key: 'B', day: 'Wed', off: 2, time: '6:00pm', hm: [18, 0], mins: 75, kind: 'strength', title: 'Weights B · hinge + pull' },
+  { key: 'Thu', day: 'Thu', off: 3, time: '6:00pm', hm: [18, 0], mins: 30, kind: 'strength', light: true, title: 'Core & mobility' },
+  { key: 'C', day: 'Fri', off: 4, time: '6:00pm', hm: [18, 0], mins: 75, kind: 'strength', title: 'Weights C · deadlift + full body' },
+  { key: 'Sat', day: 'Sat', off: 5, time: '10:00am', hm: [10, 0], mins: 40, kind: 'strength', light: true, title: 'Conditioning' },
+  { key: 'Sun', day: 'Sun', off: 6, time: '10:00am', hm: [10, 0], kind: 'run', title: 'Long run' }
 ];
+const STR_KEYS = SESSIONS.filter(s => s.kind === 'strength').map(s => s.key);
+const keyTitle = k => (SESSIONS.find(s => s.key === k) || {}).title || k;
 const docId = (w, s) => (s.kind === 'run' ? 'r-' : 's-') + w + '-' + s.key;
 
 // ---- targets: suggestions you can add to the plan ----
 // adds: exercise per phase for a session; applied from your current phase onwards, skipped if already in that session
 const TARGETS = [
   { id: 'first_pullup', cat: 'Strength skills', name: 'Your first pull-up',
-    why: 'Most beginners get their first strict pull-up after 8–12 weeks of slow negatives and assisted reps.',
+    why: 'Needs a doorway pull-up bar (about £25). Most beginners get their first strict pull-up after 8–12 weeks of slow negatives and assisted reps.',
     tips: ['Lower over 4–5 seconds on every negative; the slow part builds the strength', 'Grease the groove: once a day, do 1–2 negatives as you pass the bar, never to failure', 'Losing body fat makes pull-ups noticeably easier'],
-    adds: [{ s: 'B', ex: { 1: 'sa_row', 2: 'pullup_neg', 3: 'assisted_pullup', 4: 'pullup', 5: 'pullup', 6: 'pullup' } }] },
+    adds: [{ s: 'B', ex: { 1: 'pullup_neg', 2: 'pullup_neg', 3: 'assisted_pullup', 4: 'pullup', 5: 'pullup' } }] },
   { id: 'ten_pullups', cat: 'Strength skills', name: '10 strict pull-ups',
     why: 'Once you can do 3–5, more weekly volume spread over sessions is what gets you to 10.',
     tips: ['Ladders: 1 rep, rest, 2 reps, rest, 3 reps; repeat 2–3 times', 'Stop every set 1–2 reps short of failure', 'Test your max every 4 weeks'],
-    adds: [{ s: 'B', ex: { 3: 'assisted_pullup', 4: 'pullup', 5: 'pullup', 6: 'pullup' } }] },
+    adds: [{ s: 'C', ex: { 3: 'assisted_pullup', 4: 'pullup', 5: 'pullup' } }] },
   { id: 'hspu', cat: 'Strength skills', name: 'Handstand push-up',
     why: 'Built in steps: pike push-ups, feet-raised pikes, wall handstand holds, then slow wall negatives.',
     tips: ['Move up a step only when 3 × 10 (or 3 × 30s) is solid', 'Keep elbows at about 45°, not flared wide', 'Use a cushion under your head for wall negatives'],
-    adds: [{ s: 'A', ex: { 2: 'pike_pushup', 3: 'pike_chair', 4: 'wall_hs', 5: 'wall_hs', 6: 'pike_chair' } }] },
+    adds: [{ s: 'A', ex: { 1: 'pike_pushup', 2: 'pike_chair', 3: 'wall_hs', 4: 'wall_hs', 5: 'pike_chair' } }] },
   { id: 'pistol', cat: 'Strength skills', name: 'Pistol squat',
     why: 'Single-leg strength and balance first, then pistols to a chair, lowering the seat over time.',
     tips: ['Start with a cushion on the chair to raise the seat', 'Hold a light weight in front to help balance', 'Good for knees too: it trains control on one leg'],
-    adds: [{ s: 'A', ex: { 1: 'step_up', 2: 'step_down', 3: 'box_pistol', 4: 'box_pistol', 5: 'sl_rdl', 6: 'sl_rdl' } }] },
+    adds: [{ s: 'A', ex: { 1: 'step_down', 2: 'box_pistol', 3: 'box_pistol', 4: 'sl_rdl', 5: 'box_pistol' } }] },
   { id: 'lsit', cat: 'Strength skills', name: 'L-sit',
     why: 'Starts with hollow holds for core strength, then tuck L-sits on two chairs, extending one leg at a time.',
     tips: ['Push your shoulders down hard; that is most of the skill', 'Several short holds beat one long one', 'Once 20s tuck is easy, straighten one leg'],
-    adds: [{ s: 'B', ex: { 1: 'tuck_hollow', 2: 'hollow', 3: 'tuck_lsit', 4: 'tuck_lsit', 5: 'tuck_lsit', 6: 'hollow' } }] },
+    adds: [{ s: 'C', ex: { 1: 'tuck_hollow', 2: 'hollow', 3: 'tuck_lsit', 4: 'tuck_lsit', 5: 'tuck_lsit' } }] },
   { id: 'abs', cat: 'Physique', name: 'Visible abs',
     why: 'Abs show at roughly 10–12% body fat. Diet does most of this work; training makes the muscles thicker so they show sooner.',
-    tips: ['Keep protein at 130–160g a day', 'From week 16, if your abs are not starting to show, eat about 300–400 calories below maintenance', 'Weigh in weekly and judge the trend over 3–4 weeks'],
-    adds: [{ s: 'A', ex: { 1: 'reverse_crunch', 2: 'hang_knee', 3: 'reverse_crunch', 4: 'hollow', 5: 'tuck_lsit', 6: 'hollow' } }] },
+    tips: ['Keep protein at 150–180g a day', 'Stay around 2,400–2,500 kcal a day until the scale stalls for 2 weeks', 'Weigh in weekly and judge the trend over 3–4 weeks'],
+    adds: [{ s: 'A', ex: { 1: 'reverse_crunch', 2: 'hollow', 3: 'reverse_crunch', 4: 'hollow', 5: 'tuck_lsit' } }] },
   { id: 'arms', cat: 'Physique', name: 'Bigger arms',
-    why: 'Pull-ups and dips build most of the arm. Direct curls and close-grip pressing add the rest.',
+    why: 'The plan already curls three times a week. This adds extra triceps work (two-thirds of the upper arm) and hammer curls.',
     tips: ['10–15 reps, slow on the way down', 'Arms grow with your body weight; eat enough', 'Chin-ups (palms facing you) work the biceps hardest of the pull-ups'],
-    adds: [{ s: 'B', ex: { 1: 'curl', 2: 'curl', 3: 'hammer_curl', 4: 'hammer_curl', 5: 'hammer_curl', 6: 'curl' } },
-      { s: 'A', ex: { 2: 'chair_dip', 3: 'diamond_pushup', 4: 'diamond_pushup', 5: 'diamond_pushup', 6: 'diamond_pushup' } }] },
+    adds: [{ s: 'C', ex: { 1: 'hammer_curl', 2: 'hammer_curl', 3: 'hammer_curl', 4: 'hammer_curl', 5: 'hammer_curl' } },
+      { s: 'A', ex: { 1: 'oh_tri_ext', 2: 'diamond_pushup', 3: 'diamond_pushup', 4: 'oh_tri_ext', 5: 'diamond_pushup' } }] },
   { id: 'shoulders', cat: 'Physique', name: 'Broader shoulders (V-taper)',
     why: 'Wider side delts and upper back make your waist look narrower, which is a big part of a lean, athletic look.',
-    tips: ['Lateral raises: light weight, 15–20 reps, lead with your elbows', 'Wide-grip pull-ups widen the back', 'Keep your posture tall; upper-back work helps'],
-    adds: [{ s: 'A', ex: { 1: 'lat_raise', 2: 'lat_raise', 3: 'lat_raise', 4: 'prone_y', 5: 'prone_y', 6: 'prone_y' } },
-      { s: 'B', ex: { 1: 'prone_y', 2: 'prone_y', 3: 'prone_y', 4: 'lat_raise', 5: 'lat_raise', 6: 'lat_raise' } }] },
+    tips: ['Lateral raises: light weight, 15–20 reps, lead with your elbows', 'Rear delt flies and rows build the upper back', 'Keep your posture tall; upper-back work helps'],
+    adds: [{ s: 'B', ex: { 1: 'lat_raise', 2: 'lat_raise', 3: 'lat_raise', 4: 'lat_raise', 5: 'lat_raise' } },
+      { s: 'C', ex: { 1: 'prone_y', 2: 'prone_y', 3: 'prone_y', 4: 'prone_y', 5: 'prone_y' } }] },
   { id: 'run_half', cat: 'Running', name: 'Faster half marathon', run: 'half',
     why: 'After your first half, intervals, tempo runs and goal-pace miles make you faster. Most runners take 5–15 minutes off their second half.',
     tips: ['Keep about 80% of running easy', 'Pick a goal pace from your week 24 time minus 10–20 seconds a mile', 'Time trials in weeks 36 and 52 show your progress'] },
@@ -1474,13 +1592,13 @@ const TARGETS = [
   { id: 'knees', cat: 'Joint health', name: 'Stronger knees',
     why: 'Strong thighs, shins and hips take load off the knee. Slow, controlled work is the best medicine for most knee aches.',
     tips: ['Slow lowering (3 seconds) on every leg exercise', 'Walk backwards for 5 minutes as part of your warm-up', 'See a physio if pain lasts over 2 weeks'],
-    adds: [{ s: 'A', ex: { 1: 'tibialis_raise', 2: 'tibialis_raise', 3: 'tibialis_raise', 4: 'tibialis_raise', 5: 'step_down', 6: 'tibialis_raise' } },
-      { s: 'B', ex: { 1: 'step_down', 2: 'step_down', 3: 'step_down', 4: 'wall_sit', 5: 'wall_sit', 6: 'step_down' } }] },
+    adds: [{ s: 'A', ex: { 1: 'tibialis_raise', 2: 'tibialis_raise', 3: 'tibialis_raise', 4: 'tibialis_raise', 5: 'tibialis_raise' } },
+      { s: 'B', ex: { 1: 'step_down', 2: 'step_down', 3: 'step_down', 4: 'wall_sit', 5: 'step_down' } }] },
   { id: 'hips', cat: 'Joint health', name: 'Healthier hips',
     why: 'The muscles on the side of your hip keep your knees in line and your pelvis level when running.',
     tips: ['Stretch your hip flexors daily: lunge position, 30s each side', 'Single-leg work helps more than two-leg work', 'Do clamshells slowly with a 2-second squeeze'],
-    adds: [{ s: 'A', ex: { 1: 'side_leg_raise', 2: 'clamshell', 3: 'clamshell', 4: 'side_leg_raise', 5: 'sl_rdl', 6: 'side_leg_raise' } },
-      { s: 'B', ex: { 1: 'sl_bridge', 2: 'side_plank_knees', 3: 'side_leg_raise', 4: 'sl_bridge', 5: 'side_plank', 6: 'sl_bridge' } }] }
+    adds: [{ s: 'A', ex: { 1: 'side_leg_raise', 2: 'side_leg_raise', 3: 'sl_rdl', 4: 'side_leg_raise', 5: 'sl_rdl' } },
+      { s: 'C', ex: { 1: 'sl_bridge', 2: 'sl_bridge', 3: 'side_leg_raise', 4: 'sl_bridge', 5: 'sl_bridge' } }] }
 ];
 
 // ===== App =====
@@ -1543,7 +1661,20 @@ function loadSettings() {
   const d = docs.settings;
   SETTINGS = Object.assign(SDEF(), d ? JSON.parse(JSON.stringify(d)) : {});
   if (!/^\d{4}-\d{2}-\d{2}$/.test(SETTINGS.start || '')) SETTINGS.start = DEFAULT_START;
+  if (d && (d.plan || 1) < PLAN_VERSION) migratePlan();
   START = parseDay(SETTINGS.start);
+}
+// v1 (calisthenics, 4 days) -> v2 (weights, 7 days): old session logs are kept under "archive-v1",
+// swaps/additions for the old exercises are cleared, and the plan restarts on Mon 14 Dec 2026
+// with week 1's Weights A moved to Thu 17 Dec (the plan starts on Tue 15 Dec).
+function migratePlan() {
+  const arch = docs['archive-v1'] || {};
+  for (const id of Object.keys(docs)) if (/^[sr]-\d+-/.test(id)) { arch[id] = docs[id]; delete docs[id]; }
+  if (Object.keys(arch).length) { docs['archive-v1'] = arch; touch('archive-v1'); }
+  Object.assign(SETTINGS, { start: DEFAULT_START, swaps: {}, removed: {}, added: {}, targets: SETTINGS.targets.filter(x => { const t = TARGETS.find(y => y.id === x); return t && t.run; }), plan: PLAN_VERSION });
+  getDoc('s-1-A').doneOn = '2026-12-17'; touch('s-1-A');
+  docs.settings = JSON.parse(JSON.stringify(SETTINGS)); touch('settings');
+  setTimeout(() => { toast('New weights plan loaded. Week 1 starts with Tuesday\'s easy run.'); if (typeof calNeedsSync === 'function') calNeedsSync(); }, 800);
 }
 function saveSettings(noCal) { docs.settings = JSON.parse(JSON.stringify(SETTINGS)); touch('settings'); if (!noCal) calNeedsSync(); }
 
@@ -1646,7 +1777,7 @@ function storeBanner() {
 
 
 // ---- stats home ----
-const SESSION_TIME = { A: [18, 0], Wed: [17, 30], B: [18, 0], Sun: [10, 0] };
+const SESSION_TIME = Object.fromEntries(SESSIONS.map(s => [s.key, s.hm]));
 function statLevel(points, per) { const lv = Math.min(10, 1 + Math.floor(points / per)); return { lv, frac: lv === 10 ? 1 : (points % per) / per }; }
 function latestCheckin() {
   for (let w = totalWeeks(); w >= 1; w--) { const c = docs['c-' + w]; if (c && (c.sleep || c.energy || c.weight || c.rhr)) return { w, c }; }
@@ -1696,7 +1827,7 @@ function homeHud() {
   let next = '';
   if (nx) {
     const [big, small] = countdown(nx.at), isT = sameDay(new Date(nx.at.getFullYear(), nx.at.getMonth(), nx.at.getDate()), today());
-    const title = (nx.w === 24 && nx.s.key === 'B') ? 'Core & mobility' : nx.s.title;
+    const title = sessTitle(nx.w, nx.s);
     next = `<button class="next" data-go="${nx.w}|${nx.s.key}|${nx.s.kind}"><span class="lbl">Next up</span><span class="ntitle">${title}</span>
       <span class="nwhen">${isT ? 'Today' : DAYNAME[nx.at.getDay()] + ' ' + fmt(nx.at)} · ${nx.s.time} · week ${nx.w}</span>
       <span class="ncount" id="hud-count" data-at="${nx.at.getTime()}">${big}<small>${small}</small></span></button>`;
@@ -1710,7 +1841,7 @@ function homeHud() {
   const wd = weekDone(currentWeek());
   return `<section class="hud" aria-label="Your stats">
     <div class="hud-head"><div><div class="hud-sub">Week ${currentWeek()} · ${esc(phaseOf(currentWeek()).name)}</div><div class="hud-title">Stats</div></div>
-      <div class="hud-sub" style="text-align:right">This week<br><b style="font:700 22px var(--f-mono);color:var(--ink)">${wd}/4</b></div></div>
+      <div class="hud-sub" style="text-align:right">This week<br><b style="font:700 22px var(--f-mono);color:var(--ink)">${wd}/${SESSIONS.length}</b></div></div>
     <div class="meters">
       ${meter('m-str', 'Strength', str, `${strDone} strength session${strDone === 1 ? '' : 's'} done`)}
       ${meter('m-car', 'Cardio', car, `${runDone} run${runDone === 1 ? '' : 's'} done · ${miles ? miles.toFixed(1) : 0} miles`)}
@@ -1728,24 +1859,27 @@ function viewWeek() {
   const before = t < START;
   const firsts = phasesInPlan().slice(1).map(p => p.from);
   const strip = Array.from({ length: W }, (_, i) => {
-    const n = i + 1, pct = weekDone(n) / 4 * 100;
-    return `<button class="${n === w ? 'cur' : ''}${firsts.includes(n) ? ' ph' : ''}" data-week="${n}" aria-label="Week ${n}, ${weekDone(n)} of 4 done"><span style="height:${pct}%"></span></button>`;
+    const n = i + 1, pct = weekDone(n) / SESSIONS.length * 100;
+    return `<button class="${n === w ? 'cur' : ''}${firsts.includes(n) ? ' ph' : ''}" data-week="${n}" aria-label="Week ${n}, ${weekDone(n)} of ${SESSIONS.length} done"><span style="height:${pct}%"></span></button>`;
   }).join('');
   const lbl = phasesInPlan().map(p => `<span style="grid-column:span ${p.to - p.from + 1}">Phase ${p.n}</span>`).join('');
   const cards = SESSIONS.map(s => {
     const d = addDays(mon, s.off), st = statusOf(w, s), real = sessionDay(w, s), moved = !sameDay(real, d), isT = sameDay(real, t);
     const detail = s.kind === 'run' ? runFor(w, s.key) : sessionItems(w, s.key).map(it => exName(it.id).replace(/ \(.*\)/, '')).join(' · ');
-    const title = (w === 24 && s.key === 'B') ? 'Core & mobility' : s.title;
+    const title = sessTitle(w, s);
     return `<button class="sess${isT ? ' is-today' : ''}" data-open="${s.kind}" data-s="${s.key}">
       <span class="date${moved ? ' moved' : ''}"${moved ? ` title="Moved from ${DAYNAME[d.getDay()]} ${fmt(d)}"` : ''}><small>${DAYNAME[real.getDay()].slice(0, 3)}</small><b>${real.getDate()}${moved ? '<sup aria-hidden="true">*</sup>' : ''}</b><small>${MON[real.getMonth()]}</small></span>
       <span class="what"><span class="t"><span class="kind k-${s.kind}"></span>${title}</span><span class="d">${esc(detail)}</span>${moved ? `<span class="d movednote">* Moved from ${DAYNAME[d.getDay()].slice(0, 3)} ${fmt(d)}</span>` : ''}<span class="d">${s.time}</span></span>
       ${statusPill(st, isT)}</button>`;
   }).join('');
   const reminders = [];
-  if (w <= 4) reminders.push('Buy a doorway pull-up bar before week 5.');
+  if (w >= 6 && w <= 8) reminders.push('Order an adjustable bench and a 16kg kettlebell so they arrive before week 9.');
+  if (w >= 11 && w <= 12) reminders.push('Get a 24kg kettlebell before week 13, for swings and goblet squats.');
+  if (w >= 14 && w <= 16) reminders.push('Before week 17: adjustable dumbbells, an Olympic bar with about 100kg of plates, squat stands or a rack with safety arms, and floor mats.');
+  if (w <= 8) reminders.push('If the vinyl set runs out on deadlifts or rows, add a set or slow the lowering to 3 seconds until new plates arrive.');
   if (w <= 2) reminders.push('Book a GP blood test (iron, anaemia, thyroid) if you haven\'t yet.');
-  if (LIGHTER.includes(w)) reminders.push('Lighter week: 2 sets of everything so your body can recover.');
-  if (w === 24) reminders.push('Race week: Strength A at 2 sets, Friday is core and mobility only, then 13.1 miles on Sunday.' + (W > 24 ? ' Phase 5 starts next week with an easy recovery week.' : ''));
+  if (LIGHTER.includes(w)) reminders.push('Deload week: same weights, 2 sets of everything, and a shorter long run so your joints recover.');
+  if (w === 24) reminders.push('Race week: Weights A and B at 2 sets, Friday is core and mobility only, Saturday an easy walk, then 13.1 miles on Sunday.' + (W > 24 ? ' Phase 4 starts next week with an easy recovery week.' : ''));
   if (w === 36 || w === 52) reminders.push('Test week: Sunday is your time trial. Keep the rest of the week easy.');
   const ci = docs['c-' + w];
   return `${storeBanner()}
@@ -1769,7 +1903,7 @@ function viewWeek() {
 }
 
 // ---- Strength session ----
-const WARMUP = ['March on the spot or walk briskly: 2 minutes', 'Leg swings, front-to-back and side-to-side: 10 each leg', 'Hip circles: 10 each direction', 'Bodyweight good mornings: 10', 'Glute bridges: 10', 'Arm circles: 10 forwards, 10 backwards', 'Cat-cow on hands and knees: 10'];
+const WARMUP = ['Brisk walk, skipping or jumping jacks: 3 minutes', 'Leg swings, front-to-back and side-to-side: 10 each leg', 'Hip circles: 10 each direction', 'Cat-cow on hands and knees: 10', 'Broomstick or band pass-throughs: 10', 'Glute bridges: 10', 'First lift: 2–3 lighter ramp-up sets, e.g. empty bar × 10, half weight × 5, three-quarters × 3'];
 function painSelect(id, val, k = 'p') {
   return `<select id="${id}" data-k="${k}">${['', ...Array.from({ length: 11 }, (_, i) => i)].map(v => `<option value="${v}" ${String(val ?? '') === String(v) ? 'selected' : ''}>${v === '' ? '–' : v}</option>`).join('')}</select>`;
 }
@@ -1782,7 +1916,7 @@ function tipsBlock(e) {
 function viewSession(w, sKey) {
   const s = SESSIONS.find(x => x.key === sKey), id = docId(w, s), d = getDoc(id), date = addDays(monday(w), s.off);
   const items = sessionItems(w, sKey), ph = phaseOf(w);
-  const mob = w === 24 && sKey === 'B';
+  const mob = w === 24 && sKey === 'C', light = LIGHT.has(sKey);
   const exs = items.map(it => {
     const e = EX[it.id], n = it.sets, L = (d.ex || {})[it.key] || {};
     const secs = /s\b|s per/.test(it.reps);
@@ -1791,20 +1925,20 @@ function viewSession(w, sKey) {
     const setInputs = Array.from({ length: n }, (_, j) => `<div class="field"><label for="in-${id}-${it.key}-r${j}">Set ${j + 1}</label><input id="in-${id}-${it.key}-r${j}" data-k="r" data-j="${j}" inputmode="numeric" type="number" min="0" placeholder="${secs ? 'secs' : 'reps'}" value="${val((L.r || [])[j])}"></div>`).join('');
     const kg = LOADED.has(it.id) ? `<div class="field"><label for="in-${id}-${it.key}-w">${/pullup|chinup|decline/.test(it.id) ? '+kg' : 'kg'}</label><input id="in-${id}-${it.key}-w" data-k="w" inputmode="decimal" type="number" min="0" step="0.5" placeholder="${/pullup|chinup|decline/.test(it.id) ? 'pack' : 'kg'}" value="${val(L.w)}"></div>` : '';
     return `<article class="card ex" data-i="${it.key}" data-ex="${it.id}">
-      <button class="exhead" data-exinfo="${it.id}">${fig(it.id)}<span class="stack" style="gap:3px"><span class="exname">${esc(e.name)}</span><span class="target">${mob ? it.reps : n + ' × ' + it.reps}</span><span class="area">${esc(e.area)}${it.added ? ' · added' : it.slot && SETTINGS.swaps[it.slot] ? ' · swapped' : ''}</span><span class="tap">Tap for full demo</span></span></button>
+      <button class="exhead" data-exinfo="${it.id}">${fig(it.id)}<span class="stack" style="gap:3px"><span class="exname">${esc(e.name)}</span><span class="target">${setLine(it)}</span><span class="area">${esc(e.area)}${it.added ? ' · added' : it.slot && SETTINGS.swaps[it.slot] ? ' · swapped' : ''}</span><span class="tap">Tap for full demo</span></span></button>
       <div class="log">
-        ${mob ? '' : `<div class="sets">${kg}${setInputs}<div class="field"><label for="in-${id}-${it.key}-p">Pain</label>${painSelect(`in-${id}-${it.key}-p`, sameEx ? L.p : '')}</div></div>`}
+        ${mob || !n ? '' : `<div class="sets">${kg}${setInputs}<div class="field"><label for="in-${id}-${it.key}-p">Pain</label>${painSelect(`in-${id}-${it.key}-p`, sameEx ? L.p : '')}</div></div>`}
         <div class="row between wrap"><details class="more"><summary>Form tips</summary><div>${tipsBlock(e)}</div></details>
         ${mob ? '' : `<span class="row" style="gap:14px"><button class="btn link small" data-swap="${it.key}">Swap</button><button class="btn link small danger" data-remove="${it.key}">Remove</button></span>`}</div>
       </div></article>`;
   }).join('');
   return `<button class="back" data-back>${ICON.back} This week</button>
   ${storeBanner()}
-  <section class="stack" style="gap:4px"><div class="eyebrow">Week ${w} · ${s.day} ${fmt(date)} · ${s.time}</div><h1>${mob ? 'Core & mobility' : s.title}</h1>
-  <p class="small muted">${mob ? 'Keep it easy so your legs are fresh for Sunday.' : 'Rest 60–90 seconds between sets. Log reps (or seconds for holds) and joint pain 0–10.'}</p></section>
-  <details class="more card warm"><summary>Warm-up (8 minutes)</summary><div><ol>${WARMUP.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></details>
+  <section class="stack" style="gap:4px"><div class="eyebrow">Week ${w} · ${s.day} ${fmt(date)} · ${s.time}</div><h1>${sessTitle(w, s)}</h1>
+  <p class="small muted">${mob ? 'Keep it easy so your legs are fresh for Sunday.' : light ? 'Easy day: move well, stay fresh for the next weights session. Rest 30–60 seconds between sets.' : 'Rest 2–3 min between the first few big lifts, 60–90 seconds on the rest. Log weight, reps (or seconds for holds) and joint pain 0–10. When every set hits the top of the range, add weight next time.'}</p></section>
+  <details class="more card warm"><summary>Warm-up (${light ? '5' : '10'} minutes)</summary><div><ol>${WARMUP.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></details>
   <div class="stack" data-doc="${id}">${exs}</div>
-  ${mob ? '' : `<button class="btn addbtn" data-addex="1">+ Add an exercise</button><p class="small muted" style="margin-top:-6px">Swaps, removals and additions apply to every ${s.title} in Phase ${ph.n}. Undo them on the Plan tab.</p>`}
+  ${mob ? '' : `<button class="btn addbtn" data-addex="1">+ Add an exercise</button><p class="small muted" style="margin-top:-6px">Swaps, removals and additions apply to every ${esc(s.title)} in Phase ${ph.n}. Undo them on the Plan tab.</p>`}
   ${notesAndStatus(id, d, date)}`;
 }
 function notesAndStatus(id, d, planned) {
@@ -1908,11 +2042,11 @@ function viewRun(w, sKey) {
 // ---- Exercise detail & library ----
 function usedIn(eid) {
   const out = [];
-  for (const p of phasesInPlan()) for (const s of ['A', 'B']) {
+  for (const p of phasesInPlan()) for (const s of STR_KEYS) {
     const w = p.from;
-    if (sessionItems(w, s).some(it => it.id === eid)) out.push(`Phase ${p.n} · Strength ${s}`);
+    if (sessionItems(w, s).some(it => it.id === eid)) out.push(`Phase ${p.n} · ${keyTitle(s).replace(/ · .*/, '')}`);
   }
-  if (eid === 'mobility') out.push('Week 24 · Friday');
+  if (eid === 'mobility' && !out.length) out.push('Week 24 · Friday');
   return out;
 }
 function viewExercise(eid) {
@@ -1927,7 +2061,7 @@ function viewLibrary() {
   const f = ui.libFilter, ids = [];
   const add = id => { if (EX[id] && !ids.includes(id)) ids.push(id); };
   const ps = phasesInPlan();
-  for (const p of ps) if (f === 'all' || f === String(p.n)) for (const s of ['A', 'B']) sessionItems(p.from, s).forEach(it => add(it.id));
+  for (const p of ps) if (f === 'all' || f === String(p.n)) for (const s of STR_KEYS) sessionItems(p.from, s).forEach(it => add(it.id));
   if (f === 'all' || f === 'extra') Object.values(GROUPS).flat().forEach(add);
   if (f === 'all') { add('mobility'); add('run'); }
   const chips = [['all', 'All'], ...ps.map(p => [String(p.n), 'Phase ' + p.n]), ['extra', 'Everything else']]
@@ -1945,12 +2079,12 @@ function phaseSpan(adds) {
     const ps = Object.keys(a.ex).map(Number).filter(p => p >= cur && p <= last);
     if (!ps.length) return '';
     const names = [...new Set(ps.map(p => exName(a.ex[p]).replace(/ \(.*\)/, '')))];
-    return `Strength ${a.s}: ${names.join(', ')} (phase${ps.length > 1 ? 's ' + ps[0] + '–' + ps[ps.length - 1] : ' ' + ps[0]})`;
+    return `${keyTitle(a.s).replace(/ · .*/, '')}: ${names.join(', ')} (phase${ps.length > 1 ? 's ' + ps[0] + '–' + ps[ps.length - 1] : ' ' + ps[0]})`;
   }).filter(Boolean);
 }
 function viewPlan() {
   const W = totalWeeks(), end = addDays(monday(W), 6);
-  const lens = [[24, 'Phases 1–4', 'Ends with your half marathon'], [36, 'Adds Phase 5', 'Strength & Speed, weeks 25–36'], [52, 'Adds Phases 5 and 6', 'A full year, to ' + fmtY(addDays(monday(52), 6))]]
+  const lens = [[24, 'Phases 1–3', 'Ends with your half marathon'], [36, 'Adds Phase 4', 'Strength & Speed, weeks 25–36'], [52, 'Adds Phases 4 and 5', 'A full year, to ' + fmtY(addDays(monday(52), 6))]]
     .map(([n, a, b]) => `<button class="seg" aria-pressed="${W === n}" data-weeks="${n}"><b>${n} weeks</b><span>${a}</span><span>${b}</span></button>`).join('');
   const cats = [...new Set(TARGETS.map(t => t.cat))];
   const tcards = cats.map(c => `<div class="stack"><h2>${esc(c)}</h2>${TARGETS.filter(t => t.cat === c).map(t => {
@@ -1966,19 +2100,19 @@ function viewPlan() {
   }).join('')}</div>`).join('');
   // your changes
   const ch = [];
-  for (const slot in SETTINGS.swaps) { const [P, s, i] = slot.split('-'); const p = +P.slice(1); ch.push(`<div class="change"><span class="small"><b>Phase ${p} ${s === 'A' ? 'Strength A' : 'Strength B'}:</b> ${esc(exName(STRENGTH[p][s][+i][0]))} → ${esc(exName(SETTINGS.swaps[slot]))}</span><button class="btn link small" data-undoswap="${slot}">Undo</button></div>`); }
-  for (const slot in SETTINGS.removed) { const [P, s, i] = slot.split('-'); const p = +P.slice(1); ch.push(`<div class="change"><span class="small"><b>Phase ${p} Strength ${s}:</b> removed ${esc(exName(STRENGTH[p][s][+i][0]))}</span><button class="btn link small" data-undoremove="${slot}">Restore</button></div>`); }
-  for (const k in SETTINGS.added) { const [P, s] = k.split('-'); (SETTINGS.added[k] || []).filter(a => !a.src).forEach(a => ch.push(`<div class="change"><span class="small"><b>Phase ${P.slice(1)} Strength ${s}:</b> added ${esc(exName(a.id))}</span><button class="btn link small" data-undoadd="${k}|${a.uid}">Remove</button></div>`)); }
+  for (const slot in SETTINGS.swaps) { const [P, s, i] = slot.split('-'); const p = +P.slice(1); ch.push(`<div class="change"><span class="small"><b>Phase ${p} ${esc(keyTitle(s).replace(/ · .*/, ''))}:</b> ${esc(exName(STRENGTH[p][s][+i][0]))} → ${esc(exName(SETTINGS.swaps[slot]))}</span><button class="btn link small" data-undoswap="${slot}">Undo</button></div>`); }
+  for (const slot in SETTINGS.removed) { const [P, s, i] = slot.split('-'); const p = +P.slice(1); ch.push(`<div class="change"><span class="small"><b>Phase ${p} ${esc(keyTitle(s).replace(/ · .*/, ''))}:</b> removed ${esc(exName(STRENGTH[p][s][+i][0]))}</span><button class="btn link small" data-undoremove="${slot}">Restore</button></div>`); }
+  for (const k in SETTINGS.added) { const [P, s] = k.split('-'); (SETTINGS.added[k] || []).filter(a => !a.src).forEach(a => ch.push(`<div class="change"><span class="small"><b>Phase ${P.slice(1)} ${esc(keyTitle(s).replace(/ · .*/, ''))}:</b> added ${esc(exName(a.id))}</span><button class="btn link small" data-undoadd="${k}|${a.uid}">Remove</button></div>`)); }
   const focus = W > 24 ? `<div class="card"><h3>Running from week 25</h3><div class="segs three">${Object.entries(RUN_FOCUS).map(([k, f]) => `<button class="seg" aria-pressed="${SETTINGS.focus === k}" data-focus="${k}"><b>${esc(f.name)}</b></button>`).join('')}</div><p class="small muted">${esc(RUN_FOCUS[SETTINGS.focus].blurb)}</p></div>` : '';
   return `${storeBanner()}<section class="stack" style="gap:4px"><div class="eyebrow">Your plan</div><h1>Plan &amp; targets</h1><p class="small muted">Currently ${W} weeks, ending ${fmtY(end)}.</p></section>
   ${startCard()}
   <div class="card"><h3>Plan length</h3><div class="segs three">${lens}</div>
-  ${W > 24 ? `<p class="small muted">${phasesInPlan().slice(4).map(p => `Phase ${p.n}, ${p.name} (weeks ${p.from}–${p.to}): ${p.aim}`).map(esc).join(' ')}</p>` : '<p class="small muted">Extend to keep progressing after the half marathon: weighted calisthenics, harder skills and faster running.</p>'}</div>
+  ${W > 24 ? `<p class="small muted">${phasesInPlan().slice(3).map(p => `Phase ${p.n}, ${p.name} (weeks ${p.from}–${p.to}): ${p.aim}`).map(esc).join(' ')}</p>` : '<p class="small muted">Extend to keep progressing after the half marathon: heavier lifts, more definition work and faster running.</p>'}</div>
   ${focus}
   <section class="stack" style="gap:4px"><h2>Targets</h2><p class="small muted">Pick what you want to work towards. Each one adds the right exercises to the right phases, from your current phase onwards, and skips anything already in that session.</p></section>
   ${tcards}
   <div class="card"><div class="row between"><h3>Your own changes</h3>${ch.length ? '<button class="btn link small danger" data-resetall="1">Reset all</button>' : ''}</div>
-  ${ch.length ? ch.join('') : '<p class="small muted">No swaps or additions yet. Use Swap, Remove or + Add inside any strength session.</p>'}</div>`;
+  ${ch.length ? ch.join('') : '<p class="small muted">No swaps or additions yet. Use Swap, Remove or + Add inside any weights or light session.</p>'}</div>`;
 }
 function toggleTarget(id) {
   const t = TARGETS.find(x => x.id === id), on = SETTINGS.targets.includes(id);
@@ -2041,7 +2175,7 @@ function viewProgress() {
   <section class="stack" style="gap:4px"><div class="eyebrow">Progress</div><h1>How it's going</h1></section>
   <div class="tiles">
     <div class="tile"><b>${done}<small> / ${W * 4}</small></b><span>Sessions done</span></div>
-    <div class="tile"><b>${weekDone(cw)}<small> / 4</small></b><span>This week (week ${cw})</span></div>
+    <div class="tile"><b>${weekDone(cw)}<small> / ${SESSIONS.length}</small></b><span>This week (week ${cw})</span></div>
     <div class="tile"><b>${miles ? miles.toFixed(1) : '0'}</b><span>Miles logged</span></div>
     <div class="tile"><b>${longest ? longest.toFixed(1) : '0'}<small> mi</small></b><span>Longest run · goal 13.1</span></div>
   </div>
@@ -2149,29 +2283,29 @@ function setStart() {
   render();
 }
 // Every session as a calendar event, built from your current plan (swaps, additions and plan length included)
-const LONG_MIN = { 1: 45, 2: 60, 3: 90, 4: 150, 5: 150, 6: 150 };
+const LONG_MIN = { 1: 60, 2: 90, 3: 150, 4: 150, 5: 150 };
 function calEvents() {
   const out = [];
   for (let w = 1; w <= totalWeeks(); w++) {
     const ph = phaseOf(w);
     for (const s of SESSIONS) {
       const d = sessionDay(w, s);
-      const [hh, mm] = s.key === 'Wed' ? [17, 30] : s.key === 'Sun' ? [10, 0] : [18, 0];
+      const [hh, mm] = s.hm;
       const start = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hh, mm);
       let mins, title, desc;
       if (s.kind === 'run') {
         const plan = runFor(w, s.key);
-        mins = s.key === 'Wed' ? (ph.n <= 2 ? 45 : 60) : LONG_MIN[ph.n];
+        mins = s.key === 'Tue' ? (ph.n <= 1 ? 45 : 60) : LONG_MIN[ph.n];
         title = `${s.title} · week ${w}`;
         desc = `${plan}\n\n5-min brisk walk before and after. Easy pace: you can talk in full sentences.`;
       } else {
-        const items = sessionItems(w, s.key), mob = w === 24 && s.key === 'B';
-        mins = mob ? 20 : 60;
-        title = `${mob ? 'Core & mobility' : s.title} · week ${w}`;
-        desc = (mob ? 'Easy core and mobility so your legs are fresh for Sunday.\n\n' : '8-minute warm-up first. Rest 60–90s between sets.\n\n') +
-          items.map(it => `• ${exName(it.id)}: ${mob ? it.reps : it.sets + ' × ' + it.reps}`).join('\n');
+        const items = sessionItems(w, s.key), mob = w === 24 && (s.key === 'C' || s.key === 'Sat');
+        mins = mob ? 20 : s.mins;
+        title = `${sessTitle(w, s)} · week ${w}`;
+        desc = (mob ? 'Easy, so your legs are fresh for Sunday.\n\n' : s.light ? 'Easy day. Short warm-up, rest 30–60s between sets.\n\n' : '10-minute warm-up and ramp-up sets first. Rest 2–3 min on the big lifts, 60–90s on the rest.\n\n') +
+          items.map(it => `• ${exName(it.id)}: ${setLine(it)}`).join('\n');
       }
-      desc += `\n\nPhase ${ph.n} · ${ph.name}${LIGHTER.includes(w) ? ' · lighter week' : ''}\nLog it in Exercise Routine Tracker.\n#exercise-routine-tracker`;
+      desc += `\n\nPhase ${ph.n} · ${ph.name}${LIGHTER.includes(w) ? ' · deload week' : ''}\nLog it in Exercise Routine Tracker.\n#exercise-routine-tracker`;
       out.push({ title, desc, start: start.getTime(), end: start.getTime() + mins * 60000 });
     }
   }

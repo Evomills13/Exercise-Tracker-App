@@ -5,6 +5,19 @@ import android.app.Activity;
 import android.content.ContentProviderOperation;
 import android.content.ContentResolver;
 import android.content.pm.PackageManager;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.media.AudioAttributes;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.PowerManager;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.provider.OpenableColumns;
+import android.view.WindowManager;
 import android.database.Cursor;
 import android.provider.CalendarContract;
 import org.json.JSONArray;
@@ -45,12 +58,48 @@ public class MainActivity extends Activity {
     private static final int REQ_PICK_FILE = 1;
     private static final int REQ_SAVE_FILE = 2;
     private static final int REQ_CALENDAR = 3;
+    private static final int REQ_AUTO_BACKUP = 4;
+    static final String PREFS = "ert";
     private static final String MARKER = "#exercise-routine-tracker";
 
     private WebView web;
     private View splash;
     private ValueCallback<Uri[]> fileCallback;
     private String pendingBackup;
+    private final Handler timerHandler = new Handler(Looper.getMainLooper());
+    private PowerManager.WakeLock timerLock;
+    private final Runnable timerDone = () -> {
+        buzz();
+        releaseTimerLock();
+    };
+
+    private void buzz() {
+        try {
+            Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+            if (v == null || !v.hasVibrator()) return;
+            long[] pattern = {0, 350, 150, 350, 150, 350};
+            AudioAttributes aa = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).build();
+            if (Build.VERSION.SDK_INT >= 26) v.vibrate(VibrationEffect.createWaveform(pattern, -1), aa);
+            else v.vibrate(pattern, -1, aa);
+        } catch (Exception ignored) {
+        }
+    }
+
+    private void releaseTimerLock() {
+        try {
+            if (timerLock != null && timerLock.isHeld()) timerLock.release();
+        } catch (Exception ignored) {
+        }
+        timerLock = null;
+    }
+
+    private void js(String code) {
+        runOnUiThread(() -> web.evaluateJavascript(code, null));
+    }
+
+    private static String jsString(String v) {
+        return org.json.JSONObject.quote(v == null ? "" : v);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -251,6 +300,87 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void vibrate() {
+            buzz();
+        }
+
+        // Rest timer: keeps the phone awake just long enough to buzz when the rest ends, even with the screen off.
+        @JavascriptInterface
+        public void startTimer(long ms) {
+            runOnUiThread(() -> {
+                timerHandler.removeCallbacks(timerDone);
+                releaseTimerLock();
+                try {
+                    PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+                    timerLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ert:rest");
+                    timerLock.acquire(ms + 10000);
+                } catch (Exception ignored) {
+                }
+                timerHandler.postDelayed(timerDone, Math.max(0, ms));
+            });
+        }
+
+        @JavascriptInterface
+        public void cancelTimer() {
+            runOnUiThread(() -> {
+                timerHandler.removeCallbacks(timerDone);
+                releaseTimerLock();
+            });
+        }
+
+        @JavascriptInterface
+        public void keepAwake(boolean on) {
+            runOnUiThread(() -> {
+                if (on) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            });
+        }
+
+        @JavascriptInterface
+        public void setWidget(String json) {
+            getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString("widget", json).apply();
+            NextUpWidget.updateAll(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void pickAutoBackup() {
+            runOnUiThread(() -> {
+                Intent create = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                create.addCategory(Intent.CATEGORY_OPENABLE);
+                create.setType("application/json");
+                create.putExtra(Intent.EXTRA_TITLE, "routine-backup.json");
+                create.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                        | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+                try {
+                    startActivityForResult(create, REQ_AUTO_BACKUP);
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "Couldn't open the file picker", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void writeAutoBackup(String json) {
+            String u = getSharedPreferences(PREFS, MODE_PRIVATE).getString("autoBackupUri", null);
+            if (u == null) {
+                js("window.__autoBackupResult && window.__autoBackupResult(false)");
+                return;
+            }
+            new Thread(() -> {
+                boolean ok = false;
+                try (OutputStream out = getContentResolver().openOutputStream(Uri.parse(u), "wt")) {
+                    if (out != null) {
+                        out.write(json.getBytes(StandardCharsets.UTF_8));
+                        out.flush();
+                        ok = true;
+                    }
+                } catch (Exception ignored) {
+                }
+                js("window.__autoBackupResult && window.__autoBackupResult(" + ok + ")");
+            }).start();
+        }
+
+        @JavascriptInterface
         public void ready() {
             runOnUiThread(MainActivity.this::hideSplash);
         }
@@ -310,6 +440,23 @@ public class MainActivity extends Activity {
                 fileCallback.onReceiveValue(uri != null ? new Uri[]{uri} : null);
                 fileCallback = null;
             }
+        } else if (requestCode == REQ_AUTO_BACKUP) {
+            boolean ok = false;
+            String name = "";
+            if (uri != null) {
+                try {
+                    getContentResolver().takePersistableUriPermission(uri,
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                } catch (Exception ignored) {
+                }
+                try (Cursor c = getContentResolver().query(uri, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+                    if (c != null && c.moveToFirst()) name = c.getString(0);
+                } catch (Exception ignored) {
+                }
+                getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString("autoBackupUri", uri.toString()).apply();
+                ok = true;
+            }
+            web.evaluateJavascript("window.__autoBackupPicked && window.__autoBackupPicked(" + ok + "," + jsString(name) + ")", null);
         } else if (requestCode == REQ_SAVE_FILE) {
             boolean ok = false;
             if (uri != null && pendingBackup != null) {
@@ -325,6 +472,13 @@ public class MainActivity extends Activity {
             web.evaluateJavascript("window.__backupResult && window.__backupResult(" + ok + ")", null);
             if (ok) Toast.makeText(this, "Backup saved", Toast.LENGTH_SHORT).show();
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        timerHandler.removeCallbacks(timerDone);
+        releaseTimerLock();
+        super.onDestroy();
     }
 
     @Override
